@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizz for you</title>
+    <link rel="stylesheet" href="css/myStyle.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">  
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">QuizzForU</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+    <header class="header">
+        <div class="container text-center">
+            <h1 class="display-4">Bienvenidos a QuizzForU</h1>
+            <p class="lead">Ponte a prueba con nuestro quizz interactivo.</p>
+            <p class="texto">Comenza el Quizz</p>
+        </div>
+    </header>
+    <main>
+        <section class="inicio features py-5">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <i class="bi bi-emoji-smile feature-icon"></i>
+                        <h3 class="feature-title">Diversión Asegurada</h3>
+                        <p>Disfruta de una experiencia entretenida mientras pones a prueba tus conocimientos.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="bi bi-lightbulb feature-icon"></i>
+                        <h3 class="feature-title">Interactivo</h3>
+                        <p>Cosas nuevas con cada pregunta y situaciones diferentes.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="bi bi-people feature-icon"></i>
+                        <h3 class="feature-title">Compite con Amigos</h3>
+                        <p>Desafía a tus amigos y ve quién obtiene el mejor resultado en el quizz.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="container text-center mb-5">
+            <h2 class="texto">¿Qué objeto de una venta de garaje eres?</h2>
+        </div>
+        <div id="app">
+        <div v-if="!testIniciado" class="container text-center mb-5">
+            <h2 class="texto">Antes de empezar, ¿cómo te llamas?</h2>
+            <input v-model="nombreUsuario" type="text" class="form-control mb-3" placeholder="Escribe tu nombre">
+            <button @click="iniciarTest" class="btn btn-success" :disabled="nombreUsuario.length < 2">
+                Iniciar Quizz Ahora
+            </button>
+        </div>
+
+        <div v-show="testIniciado && !mostrarResultado" class="container text-center mb-5">
+            <img :src="preguntas[indicePregunta].Image" class="img-fluid mb-3 rounded shadow" alt="Imagen de la pregunta" style="max-height: 300px;">
+            <p class="lead">Hola {{ nombreUsuario }}, pregunta {{ indicePregunta + 1 }} de {{ preguntas.length }}</p>
+            
+            <h4>{{ preguntas[indicePregunta].texto }}</h4>
+            
+            <div class="d-grid gap-2">
+                <button v-for="(opcion, index) in preguntas[indicePregunta].opciones" 
+                        :key="index"
+                        @click="seleccionarOpcion(opcion.perfil)" 
+                        class="btn btn-primary m-2">
+                    {{ opcion.texto }}
+                </button>
+            </div>
+        </div>
+        
+        <div v-if="mostrarResultado" class="container text-center mb-5">
+            <img :src="resultadoFinal.Image" class="img-fluid mb-3 rounded shadow" alt="Tu objeto ideal" style="width: 200px; height: 200px; object-fit: cover;">
+            <h2>¡Listo, {{ nombreUsuario }}!</h2>
+            <h3>Eres: {{ resultadoFinal.titulo }}</h3>
+            <p>{{ resultadoFinal.descripcion }}</p>
+            <button @click="reiniciar" class="btn btn-secondary">Intentar de nuevo</button>
+        </div>
+
+    </main>
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 QuizzForYou. Todos los derechos reservados.</p>
+            <nav>
+                <a href="" target="_blank" class="links">
+                    <i class="bi bi-instagram"></i>
+                </a>
+                <a href="" target="_blank" class="links">
+                    <i class="bi bi-tiktok"></i>
+                </a>
+            </nav>
+        </div>
+    </footer>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script src="js/miScript.js"></script>
+<script>
+    const mountedApp = ap1.mount('#app');
+</script>
+</body>
+</html>
